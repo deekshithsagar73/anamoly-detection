@@ -1,0 +1,32 @@
+# VAE Anomaly Detection Configuration
+
+# Model Architecture
+window_size: 10
+latent_dim: 5
+hidden_dims: [64, 32]
+
+# Training Parameters
+epochs: 50
+batch_size: 32
+learning_rate: 0.001
+validation_split: 0.2
+
+# Data Processing
+overlap: 0.5
+normalize: true
+
+# Anomaly Detection
+threshold: 0.1
+high_confidence_multiplier: 2.0
+
+# Datasets to Use
+datasets:
+  - ["ec2_cpu_utilization_24ae8d", "realAWSCloudwatch"]
+  - ["machine_temperature_system_failure", "realKnownCause"]
+  - ["nyc_taxi", "realKnownCause"]
+  - ["Twitter_volume_AAPL", "realTweets"]
+
+# Output Settings
+save_plots: true
+save_models: true
+verbose: true
